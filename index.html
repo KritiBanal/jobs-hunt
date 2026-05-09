@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kriti Banal — Full Stack Software Engineer</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal: #00897b;
+      --teal-light: #e0f2f1;
+      --navy: #1a2332;
+      --text: #2d3748;
+      --muted: #718096;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --card-shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.05);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2rem;
+      height: 56px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.3);
+    }
+    .nav-brand {
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: .02em;
+    }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,.75);
+      text-decoration: none;
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: #80cbc4; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #243447 60%, #1a3a3a 100%);
+      color: var(--white);
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(0,137,123,.25) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; max-width: 720px; margin: 0 auto; }
+    .avatar {
+      width: 96px; height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), #26a69a);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.4rem; font-weight: 700; color: var(--white);
+      margin: 0 auto 1.5rem;
+      border: 3px solid rgba(255,255,255,.2);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: .4rem;
+    }
+    .hero-title {
+      font-size: 1.05rem;
+      color: #80cbc4;
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+      letter-spacing: .03em;
+    }
+    .hero-summary {
+      font-size: .97rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,.8);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .7rem;
+    }
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 99px;
+      padding: .35rem .9rem;
+      font-size: .83rem;
+      color: rgba(255,255,255,.85);
+      text-decoration: none;
+      transition: background .2s, border-color .2s;
+    }
+    .contact-chip:hover {
+      background: rgba(0,137,123,.35);
+      border-color: #80cbc4;
+      color: var(--white);
+    }
+    .contact-chip svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+    .section { margin-bottom: 3.5rem; }
+    .section-label {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: var(--card-shadow);
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1rem;
+      border-left: 3px solid var(--teal);
+    }
+
+    /* ── EXPERIENCE ── */
+    .company-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-bottom: 1.1rem;
+    }
+    .company-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .date-badge {
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--teal);
+      background: var(--teal-light);
+      padding: .2rem .65rem;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .role-block { margin-bottom: 1.4rem; }
+    .role-block:last-child { margin-bottom: 0; }
+    .role-title {
+      font-size: .97rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: .55rem;
+    }
+    .role-bullets { list-style: none; }
+    .role-bullets li {
+      font-size: .9rem;
+      color: var(--text);
+      line-height: 1.65;
+      padding-left: 1.1rem;
+      position: relative;
+      margin-bottom: .35rem;
+    }
+    .role-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-size: .75rem;
+      top: .18em;
+    }
+    .role-divider { border: none; border-top: 1px dashed var(--border); margin: 1.1rem 0; }
+
+    /* ── EDUCATION ── */
+    .edu-grid { display: grid; gap: 1rem; }
+    .edu-card {
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: var(--card-shadow);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      border-left: 3px solid var(--teal);
+    }
+    .edu-degree { font-size: .97rem; font-weight: 700; color: var(--navy); margin-bottom: .2rem; }
+    .edu-school { font-size: .87rem; color: var(--muted); margin-bottom: .3rem; }
+    .edu-gpa {
+      display: inline-block;
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-light);
+      padding: .15rem .55rem;
+      border-radius: 99px;
+    }
+    .edu-right { text-align: right; flex-shrink: 0; }
+    .edu-date { font-size: .8rem; color: var(--muted); white-space: nowrap; }
+
+    /* ── PUBLICATIONS ── */
+    .pub-card {
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: var(--card-shadow);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+      border-left: 3px solid #26a69a;
+    }
+    .pub-title { font-size: .97rem; font-weight: 700; color: var(--navy); margin-bottom: .4rem; }
+    .pub-desc { font-size: .87rem; color: var(--muted); line-height: 1.6; margin-bottom: .5rem; }
+    .pub-doi {
+      font-size: .8rem;
+      color: var(--teal);
+      text-decoration: none;
+      font-weight: 500;
+      word-break: break-all;
+    }
+    .pub-doi:hover { text-decoration: underline; }
+
+    /* ── SKILLS ── */
+    .skills-grid { display: grid; gap: 1rem; }
+    .skill-row {
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: var(--card-shadow);
+      padding: 1rem 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .5rem;
+    }
+    .skill-category {
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--navy);
+      min-width: 160px;
+      flex-shrink: 0;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .tag {
+      font-size: .78rem;
+      background: var(--teal-light);
+      color: #00695c;
+      border-radius: 6px;
+      padding: .2rem .6rem;
+      font-weight: 500;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,.5);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: .82rem;
+    }
+    footer a { color: #80cbc4; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 1rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: .75rem; }
+      .edu-card { flex-direction: column; }
+      .edu-right { text-align: left; }
+      .skill-category { min-width: unset; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">KB</span>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#skills">Skills</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="avatar">KB</div>
+    <h1>Kriti Banal</h1>
+    <p class="hero-title">Full Stack Software Engineer &nbsp;·&nbsp; Software Engineer II</p>
+    <p class="hero-summary">
+      Results-driven Full Stack Software Engineer with 3+ years building scalable microservices
+      in Java, Node.js &amp; Python. Experienced in cloud (PaaS/IaaS), Apache Kafka, and
+      REST/SOAP APIs. Delivers secure, reliable, and performant backend services with a
+      data-informed approach, cross-group collaboration, and a focus on continuous improvement.
+    </p>
+    <div class="contact-row">
+      <a class="contact-chip" href="mailto:kritibanal@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+        kritibanal@gmail.com
+      </a>
+      <a class="contact-chip" href="https://linkedin.com/in/kriti-banal" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        linkedin.com/in/kriti-banal
+      </a>
+      <span class="contact-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Gurugram, India
+      </span>
+      <a class="contact-chip" href="tel:+919596563641">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.84a16 16 0 0 0 6.05 6.05l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.64 16.92z"/></svg>
+        +91 9596563641
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <h2 class="section-label">Work Experience</h2>
+
+    <div class="card">
+      <div class="company-header">
+        <span class="company-name">NatWest Group</span>
+        <span class="date-badge">07/2022 — Present</span>
+      </div>
+
+      <div class="role-block">
+        <div class="role-title">Senior Software Engineer (B7)</div>
+        <ul class="role-bullets">
+          <li>Designed and delivered STP for digital banking forms using Java Spring Boot microservices, eliminating manual back-office intervention.</li>
+          <li>Architected a modular Spring Boot microservice for STP workflows — covering adapter development, SOAP/REST integrations, and customer validation.</li>
+          <li>Led stakeholder requirements analysis and authored HLD/LLD documents, aligning frontend, backend, and integration workstreams for cross-team clarity.</li>
+          <li>Migrated batch-based MongoDB pipeline to real-time event-driven processing with Apache Kafka, improving responsiveness, scalability, and reliability.</li>
+          <li>Delivered React low-code frontend enhancements and led design and code reviews to drive continuous improvement across the delivery lifecycle.</li>
+        </ul>
+      </div>
+
+      <hr class="role-divider" />
+
+      <div class="role-block">
+        <div class="role-title">Software Engineer (B6)</div>
+        <ul class="role-bullets">
+          <li>Delivered digital banking form features on a low-code platform, extending a Spring Boot microservice with MongoDB and relational data access.</li>
+          <li>Engineered a Node.js automation solution for FreeMarker templates, saving 200+ engineering hours annually and eliminating ~98% manual effort.</li>
+          <li>Designed Selenium/JUnit test suites, managed defects in JIRA, and monitored systems via Splunk to maintain reliability and reduce post-release defects.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <h2 class="section-label">Education</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree">M.Tech. in Computer Science &amp; Engineering</div>
+          <div class="edu-school">NIT Hamirpur, Himachal Pradesh</div>
+          <span class="edu-gpa">GPA: 9.09 / 10</span>
+        </div>
+        <div class="edu-right">
+          <div class="edu-date">Hamirpur</div>
+          <div class="edu-date">09/2020 – 06/2022</div>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree">B.E. in Computer Engineering</div>
+          <div class="edu-school">GCET Jammu, J&amp;K</div>
+          <span class="edu-gpa">GPA: 7.2 / 10</span>
+        </div>
+        <div class="edu-right">
+          <div class="edu-date">Jammu</div>
+          <div class="edu-date">09/2016 – 11/2020</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section class="section" id="publications">
+    <h2 class="section-label">Publications</h2>
+
+    <div class="pub-card">
+      <div class="pub-title">Wheat Yield Estimation using Stacked Ensemble &amp; Tree-Based ML Models</div>
+      <div class="pub-desc">
+        Designed and evaluated stacked and simple regression algorithms to estimate wheat yields across
+        major producing states in India; M.Tech. thesis achieving a GPA of 9.09 / 10.
+      </div>
+    </div>
+
+    <div class="pub-card">
+      <div class="pub-title">Crop Production Estimation using ML Techniques — J&amp;K Case Study</div>
+      <div class="pub-desc">
+        Benchmarked supervised regression models to predict crop production in J&amp;K; findings published
+        in peer-reviewed journal.
+      </div>
+      <a class="pub-doi" href="https://doi.org/10.1007/s41870-021-00653-7" target="_blank" rel="noopener">
+        DOI: 10.1007/s41870-021-00653-7
+      </a>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <h2 class="section-label">Skills</h2>
+    <div class="skills-grid">
+
+      <div class="skill-row">
+        <div class="skill-category">Languages</div>
+        <div class="skill-tags">
+          <span class="tag">Java</span><span class="tag">JavaScript (Node.js)</span>
+          <span class="tag">Python</span><span class="tag">C</span>
+          <span class="tag">C++</span><span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-category">Frameworks &amp; Full Stack</div>
+        <div class="skill-tags">
+          <span class="tag">Spring Boot (Microservices)</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">React JS</span>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-category">Cloud Technologies</div>
+        <div class="skill-tags">
+          <span class="tag">PCF (Pivotal Cloud Foundry)</span>
+          <span class="tag">PaaS</span>
+          <span class="tag">IaaS</span>
+          <span class="tag">Application as a Service</span>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-category">Databases</div>
+        <div class="skill-tags">
+          <span class="tag">MongoDB</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Relational Databases</span>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-category">Web Services &amp; APIs</div>
+        <div class="skill-tags">
+          <span class="tag">REST APIs</span>
+          <span class="tag">SOAP APIs</span>
+          <span class="tag">Adapter Development</span>
+          <span class="tag">Scalable Service Design</span>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-category">Messaging &amp; Event-Driven</div>
+        <div class="skill-tags">
+          <span class="tag">Apache Kafka</span>
+          <span class="tag">Event-Driven Architecture</span>
+          <span class="tag">Event-Driven Processing</span>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-category">DevOps &amp; CI/CD</div>
+        <div class="skill-tags">
+          <span class="tag">GitLab CI/CD</span>
+          <span class="tag">Git</span>
+          <span class="tag">Agile/Scrum</span>
+          <span class="tag">Splunk</span>
+          <span class="tag">Artifactory</span>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-category">Testing &amp; Quality</div>
+        <div class="skill-tags">
+          <span class="tag">JUnit</span>
+          <span class="tag">Selenium</span>
+          <span class="tag">Automated Testing</span>
+          <span class="tag">Performance Testing</span>
+          <span class="tag">Manual Testing</span>
+          <span class="tag">Debugging</span>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-category">ML &amp; Data</div>
+        <div class="skill-tags">
+          <span class="tag">Scikit-learn</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">Ensemble Methods</span>
+          <span class="tag">Regression Models</span>
+        </div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-category">Tools</div>
+        <div class="skill-tags">
+          <span class="tag">JIRA</span>
+          <span class="tag">LeanKit (AgilePlace)</span>
+          <span class="tag">Linux</span>
+          <span class="tag">Windows</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>
+    &copy; 2025 Kriti Banal &nbsp;·&nbsp;
+    <a href="mailto:kritibanal@gmail.com">kritibanal@gmail.com</a>
+    &nbsp;·&nbsp;
+    <a href="https://linkedin.com/in/kriti-banal" target="_blank" rel="noopener">LinkedIn</a>
+  </p>
+</footer>
+
+</body>
+</html>
