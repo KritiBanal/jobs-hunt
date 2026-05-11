@@ -1,0 +1,38 @@
+name: Daily Job Monitor
+
+on:
+  schedule:
+    - cron: "30 2 * * *"   # 08:00 AM IST (UTC+5:30)
+  workflow_dispatch:         # Allow manual trigger for testing
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write        # Required to commit results back to the repo
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run job monitor
+        run: python run_monitor.py
+
+      - name: Commit results
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/seen_jobs.json data/all_jobs.csv "data/runs/"
+          git diff --cached --quiet || git commit -m "chore: daily job scan $(date -u '+%Y-%m-%d')"
+          git push
